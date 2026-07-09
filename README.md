@@ -88,6 +88,23 @@ SELECT * FROM pets_db.pets p;
 
 ---
 
+docker-image-and-container/
+├── sql/
+│ ├── Script_1_create_pets_db.sql
+│ ├── Script_2_create_table.sql
+│ ├── Script_3_insert_data.sql
+│ └── Script_4_select_pets.sql
+├── images/
+│ ├── docker-image.png
+│ ├── docker-container.png
+│ ├── dbeaver-pets-db.png
+│ ├── select-pets-result.png
+│ └── dockerhub-image.png
+├── README.md
+└── .gitignore
+
+---
+
 ## 👩‍💻 Autora
 
 **[Jenny Sánchez Requejo](https://github.com/Jennydev-25)**
