@@ -4,6 +4,18 @@
 
 ---
 
+## 📸 Vista previa
+
+|       Docker – Images        |       Docker – Containers        |    Base de datos en DBeaver     |
+| :--------------------------: | :------------------------------: | :-----------------------------: |
+| ![](images/docker-image.png) | ![](images/docker-container.png) | ![](images/dbeaver-pets-db.png) |
+
+| Consulta SQL – Listado de mascotas |  Imagen publicada en DockerHub  |
+| :--------------------------------: | :-----------------------------: |
+| ![](images/select-pets-result.png) | ![](images/dockerhub-image.png) |
+
+---
+
 ## 📋 Descripción
 
 El objetivo de este proyecto es aprender el flujo completo de trabajo con Docker: obtener una imagen oficial, levantar un contenedor a partir de ella, gestionar una base de datos dentro de ese contenedor desde un cliente externo (DBeaver), y finalmente publicar una imagen propia en DockerHub.
@@ -88,22 +100,60 @@ SELECT * FROM pets_db.pets p;
 
 ---
 
+## 📁 Estructura del repositorio
+
+```text
 docker-image-and-container/
 ├── sql/
-│ ├── Script_1_create_pets_db.sql
-│ ├── Script_2_create_table.sql
-│ ├── Script_3_insert_data.sql
-│ └── Script_4_select_pets.sql
+│   ├── Script_1_create_pets_db.sql
+│   ├── Script_2_create_table.sql
+│   ├── Script_3_insert_data.sql
+│   └── Script_4_select_pets.sql
 ├── images/
-│ ├── docker-image.png
-│ ├── docker-container.png
-│ ├── dbeaver-pets-db.png
-│ ├── select-pets-result.png
-│ └── dockerhub-image.png
+│   ├── docker-image.png
+│   ├── docker-container.png
+│   ├── dbeaver-pets-db.png
+│   ├── select-pets-result.png
+│   └── dockerhub-image.png
 ├── README.md
 └── .gitignore
+```
 
 ---
+
+## 📸 Capturas
+
+### Docker Desktop – Images
+
+Imagen base `mysql:8.0-debian` obtenida con `docker pull`, visible en la sección **Images** de Docker Desktop.
+
+![Sección Images de Docker Desktop](images/docker-image.png)
+
+### Docker Desktop – Containers
+
+Contenedor `test-mysql` en ejecución, basado en `mysql:8.0-debian`, con el puerto `3306` mapeado.
+
+![Sección Containers de Docker Desktop](images/docker-container.png)
+
+### Base de datos en DBeaver
+
+Conexión desde DBeaver al contenedor (`localhost:3306`), con la base de datos `pets_db` y la tabla `pets` ya creadas, mostrando su estructura de columnas (`id`, `name`, `animal_type`, `breed`, `age`).
+
+![Base de datos pets_db en DBeaver](images/dbeaver-pets-db.png)
+
+### Consulta SQL – Listado de mascotas
+
+Resultado de ejecutar `SELECT * FROM pets_db.pets p;` — las 4 mascotas insertadas aparecen con todos sus datos.
+
+![Consulta SQL y resultado en DBeaver](images/select-pets-result.png)
+
+### Imagen publicada en DockerHub
+
+Imagen `jennydev25/pets-db-image` publicada en DockerHub.
+
+![Imagen en DockerHub](images/dockerhub-image.png)
+
+🔗 **[Ver repositorio en DockerHub](https://hub.docker.com/r/jennydev25/pets-db-image)**
 
 ## 👩‍💻 Autora
 
