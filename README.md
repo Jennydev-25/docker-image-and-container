@@ -18,6 +18,76 @@ Los requisitos principales son:
 
 ---
 
+---
+
+## 📋 Pasos realizados
+
+1. **Descarga de la imagen oficial de MySQL:**
+
+   ```bash
+   docker pull mysql:8.0-debian
+   ```
+
+2. **Arranque del contenedor,** mapeando el puerto `3306` y con la contraseña de root definida como variable de entorno:
+
+   ```bash
+   docker run --name test-mysql -p 3306:3306 -e MYSQL_ROOT_PASSWORD=**** -d mysql:8.0-debian
+   ```
+
+3. **Conexión con DBeaver** (`localhost:3306`) y creación de la base de datos `pets_db` y la tabla `pets` (scripts en [`sql/`](sql/)).
+
+4. **Inserción de 4 mascotas de prueba** en la tabla `pets`.
+
+5. **Publicación de la imagen en DockerHub:**
+
+   ```bash
+   docker commit test-mysql jennydev25/pets-db-image
+   docker login
+   docker push jennydev25/pets-db-image
+   ```
+
+---
+
+## 🧱 Scripts SQL
+
+Toda la base de datos se construyó mediante **scripts SQL numerados**, cada uno con una única responsabilidad: un script por tarea, ejecutados en orden del `01` al `04`. Todos están disponibles en la carpeta [`sql/`](sql/) para poder reproducir el proyecto de principio a fin.
+
+**Script_1_create_pets_db.sql** — Creación de la base de datos:
+
+```sql
+CREATE DATABASE pets_db;
+```
+
+**Script_2_create_table.sql** — Creación de la tabla `pets`:
+
+```sql
+CREATE TABLE pets_db.pets (
+    id          INT AUTO_INCREMENT PRIMARY KEY,
+    name        VARCHAR(50) NOT NULL,
+    animal_type VARCHAR(50) NOT NULL,
+    breed       VARCHAR(50) NOT NULL,
+    age         INT         NOT NULL
+);
+```
+
+**Script_3_insert_data.sql** — Inserción de las 4 mascotas:
+
+```sql
+INSERT INTO pets_db.pets (name, animal_type, breed, age) VALUES
+    ('Max',   'Perro', 'Chihuahua', 2),
+    ('Luna',  'Gato',  'Siames',    3),
+    ('Rocky', 'Perro', 'Labrador',  5),
+    ('Milo',  'Gato',  'Persa',     1);
+```
+
+**Script_4_select_pets.sql** — Consulta para listar todas las mascotas:
+
+```sql
+SELECT * FROM pets_db.pets p;
+```
+
+---
+
 ## 👩‍💻 Autora
 
 **[Jenny Sánchez Requejo](https://github.com/Jennydev-25)**
