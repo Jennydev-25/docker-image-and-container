@@ -4,6 +4,20 @@
 
 ---
 
+## 📑 Índice
+
+- [Descripción](#-descripción)
+- [Pasos realizados](#-pasos-realizados)
+- [Scripts SQL](#-scripts-sql)
+- [Estructura del repositorio](#-estructura-del-repositorio)
+- [Capturas](#-capturas)
+- [Cómo reproducir el proyecto](#-cómo-reproducir-el-proyecto)
+- [Tecnologías](#️-tecnologías)
+- [Recursos](#-recursos)
+- [Autora](#-autora)
+
+---
+
 ## 📸 Vista previa
 
 |       Docker – Images        |       Docker – Containers        |    Base de datos en DBeaver     |
@@ -27,8 +41,6 @@ Los requisitos principales son:
 3. **Conectar con DBeaver** al contenedor y crear la base de datos `pets_db`.
 4. **Crear la tabla `pets`** con al menos dos mascotas, cada una con nombre (texto), tipo de animal (texto), raza (texto) y edad (entero).
 5. **Subir la imagen** resultante a DockerHub.
-
----
 
 ---
 
@@ -154,6 +166,65 @@ Imagen `jennydev25/pets-db-image` publicada en DockerHub.
 ![Imagen en DockerHub](images/dockerhub-image.png)
 
 🔗 **[Ver repositorio en DockerHub](https://hub.docker.com/r/jennydev25/pets-db-image)**
+
+---
+
+## 🚀 Cómo reproducir el proyecto
+
+### Requisitos previos
+
+- **[Docker Desktop](https://www.docker.com/products/docker-desktop/)** instalado y en ejecución.
+- **[DBeaver](https://dbeaver.io/download/)** instalado (el driver de MySQL se descarga la primera vez que creas la conexión).
+- **[Git](https://git-scm.com/downloads)** para clonar el repositorio.
+
+### Pasos
+
+```bash
+# 1. Clonar el repositorio
+git clone https://github.com/Jennydev-25/docker-image-and-container.git
+cd docker-image-and-container
+```
+
+2. **Descargar la imagen y arrancar el contenedor** desde Bash:
+
+   ```bash
+   docker pull mysql:8.0-debian
+   docker run --name test-mysql -p 3306:3306 -e MYSQL_ROOT_PASSWORD=<tu_password> -d mysql:8.0-debian
+   ```
+
+3. **Conectar DBeaver al contenedor:** `Database` → `New Database Connection` → **MySQL** → host `localhost`, puerto `3306`, usuario `root`, contraseña la que definiste en el paso 2.
+
+4. **Ejecutar los scripts en orden**, abriéndolos en el editor SQL de DBeaver:
+
+   | Orden | Script                        | Qué hace                             |
+   | :---: | ----------------------------- | ------------------------------------ |
+   |   1   | `Script_1_create_pets_db.sql` | Crea la base de datos `pets_db`      |
+   |   2   | `Script_2_create_table.sql`   | Crea la tabla `pets`                 |
+   |   3   | `Script_3_insert_data.sql`    | Inserta las 4 mascotas               |
+   |   4   | `Script_4_select_pets.sql`    | Lista todas las mascotas registradas |
+
+---
+
+## 🛠️ Tecnologías
+
+- **[Docker](https://www.docker.com/)** / **[Docker Desktop](https://www.docker.com/products/docker-desktop/)** — Creación y gestión del contenedor MySQL.
+- **[MySQL 8.0](https://hub.docker.com/_/mysql)** — Motor de base de datos, ejecutado dentro del contenedor (imagen `mysql:8.0-debian`).
+- **[DBeaver](https://dbeaver.io/)** — Cliente de base de datos usado para crear `pets_db`, la tabla `pets` y ejecutar las consultas.
+- **[DockerHub](https://hub.docker.com/)** — Registro donde se publicó la imagen personalizada `jennydev25/pets-db-image`.
+- **[Visual Studio Code](https://code.visualstudio.com/)** — Editor usado para redactar la documentación y gestionar el proyecto.
+- **[Markdown](https://www.markdownguide.org/)** — Lenguaje de marcado para el README.
+- **[Git](https://git-scm.com/)** / **[GitHub](https://github.com/)** — Control de versiones y alojamiento del proyecto.
+
+---
+
+## 📚 Recursos
+
+- **[MySQL Docker Official Image](https://hub.docker.com/_/mysql)** — Documentación oficial de la imagen usada.
+- **[Docker Docs — Guides](https://docs.docker.com/guides/)** — Guías oficiales de Docker.
+- **[DBeaver](https://dbeaver.io/)** — Cliente de base de datos multiplataforma.
+- **[MySQL Workbench](https://dev.mysql.com/downloads/workbench/)** — Alternativa oficial de MySQL al cliente de base de datos.
+
+---
 
 ## 👩‍💻 Autora
 
